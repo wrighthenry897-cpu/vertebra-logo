@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vetibra Motors — Logo Print Sheet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <defs>
+      <g id="vert">
+        <path fill-rule="evenodd" d="M-5-7H5A6 6 0 0 1 11-1V1A6 6 0 0 1 5 7H-5A6 6 0 0 1-11 1V-1A6 6 0 0 1-5-7ZM-2.2 0a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0Z"/>
+        <rect x="-16" y="-2.2" width="7" height="4.4" rx="2.2"/>
+        <rect x="9" y="-2.2" width="7" height="4.4" rx="2.2"/>
+      </g>
+      <g id="left-arm">
+        <use href="#vert" transform="translate(10 8) rotate(-34)"/>
+        <use href="#vert" transform="translate(20 23) rotate(-31)"/>
+        <use href="#vert" transform="translate(29 38) rotate(-31)"/>
+        <use href="#vert" transform="translate(37.5 53) rotate(-28)"/>
+        <use href="#vert" transform="translate(44 67) rotate(-18) scale(.92)"/>
+      </g>
+    </defs>
+    <symbol id="vetibra" viewBox="-8 -4 116 128">
+      <use href="#left-arm"/>
+      <use href="#left-arm" transform="translate(100 0) scale(-1 1)"/>
+      <use href="#vert" transform="translate(50 81) scale(.92)"/>
+      <use href="#vert" transform="translate(50 95) scale(.85)"/>
+      <path d="M43.5 104.5h13l-6.5 10z"/>
+    </symbol>
+  </svg>
+
+  <header class="toolbar no-print">
+    <div>
+      <span class="eyebrow">Vetibra Motors</span>
+      <strong>Logo print studio</strong>
+    </div>
+    <div class="controls" aria-label="Print settings">
+      <label>
+        Style
+        <select id="style-select">
+          <option value="brand">Brand red</option>
+          <option value="light">Light background</option>
+          <option value="mono">Black &amp; white</option>
+        </select>
+      </label>
+      <button class="print-button" type="button" id="print-button">Print logo</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="print-sheet brand" id="print-sheet" aria-label="Printable Vetibra Motors logo">
+      <div class="corner corner-top"></div>
+      <div class="corner corner-bottom"></div>
+      <div class="brand-lockup" role="img" aria-label="Vetibra Motors">
+        <svg class="brand-symbol" aria-hidden="true"><use href="#vetibra"/></svg>
+        <div class="brand-type">
+          <span class="brand-name">ETIBRA</span>
+          <span class="brand-suffix">MOTORS</span>
+        </div>
+      </div>
+      <p class="tagline">The backbone of your business</p>
+    </section>
+  </main>
+
+  <script>
+    var sheet = document.getElementById('print-sheet');
+    var styleSelect = document.getElementById('style-select');
+
+    styleSelect.addEventListener('change', function () {
+      sheet.className = 'print-sheet ' + styleSelect.value;
+    });
+
+    document.getElementById('print-button').addEventListener('click', function () {
+      window.print();
+    });
+  </script>
+</body>
+</html>

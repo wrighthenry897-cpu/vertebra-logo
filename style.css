@@ -1,0 +1,271 @@
+:root {
+  --red: #c8102e;
+  --red-dark: #9b0d24;
+  --beige: #efe4d0;
+  --ink: #2b1d1a;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  min-height: 100vh;
+  background: #d9d4cc;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+svg {
+  fill: currentColor;
+}
+
+.svg-defs {
+  position: absolute;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 22px;
+  background: var(--red-dark);
+  color: var(--white);
+  border-bottom: 4px solid var(--beige);
+}
+
+.toolbar > div:first-child {
+  display: flex;
+  flex-direction: column;
+  letter-spacing: .04em;
+}
+
+.eyebrow {
+  color: var(--beige);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.toolbar strong {
+  font-size: 1.2rem;
+}
+
+.controls,
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.controls label {
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+select,
+button {
+  border: 0;
+  border-radius: 2px;
+  font: inherit;
+}
+
+select {
+  padding: 9px 34px 9px 11px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.print-button {
+  padding: 10px 17px;
+  background: var(--beige);
+  color: var(--red-dark);
+  cursor: pointer;
+  font-weight: 900;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.print-button:hover {
+  background: var(--white);
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  padding: 28px 12px;
+}
+
+.print-sheet {
+  position: relative;
+  display: flex;
+  width: 210mm;
+  min-height: 297mm;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 7px 28px rgb(0 0 0 / 25%);
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.print-sheet.brand {
+  background: var(--red-dark);
+  color: var(--beige);
+}
+
+.print-sheet.light {
+  background: var(--beige);
+  color: var(--red-dark);
+}
+
+.print-sheet.mono {
+  background: var(--white);
+  color: #000;
+}
+
+.brand-lockup {
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  width: min(78%, 150mm);
+  justify-content: center;
+}
+
+.brand-symbol {
+  width: 34%;
+  max-height: 66mm;
+  margin-right: -4.5%;
+  flex: 0 0 auto;
+}
+
+.brand-type {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: clamp(3.2rem, 7vw, 5.9rem);
+  font-weight: 900;
+  line-height: .83;
+  letter-spacing: .1em;
+}
+
+.brand-suffix {
+  align-self: flex-end;
+  padding-top: 3mm;
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  font-weight: 900;
+  letter-spacing: .35em;
+}
+
+.tagline {
+  z-index: 1;
+  margin-top: 13mm;
+  font-size: .92rem;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.corner {
+  position: absolute;
+  width: 47mm;
+  height: 47mm;
+  border: 5mm solid currentColor;
+  opacity: .16;
+  transform: rotate(45deg);
+}
+
+.corner-top {
+  top: -25mm;
+  right: -25mm;
+}
+
+.corner-bottom {
+  bottom: -25mm;
+  left: -25mm;
+}
+
+@media screen and (max-width: 760px) {
+  .toolbar,
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .toolbar {
+    gap: 12px;
+  }
+
+  .controls label {
+    justify-content: space-between;
+  }
+
+  .print-sheet {
+    width: 100%;
+    min-height: 142vw;
+  }
+
+  .brand-lockup {
+    width: 88%;
+  }
+
+  .brand-name {
+    font-size: 9.5vw;
+  }
+
+  .brand-suffix {
+    font-size: 2.6vw;
+  }
+
+  .tagline {
+    max-width: 70%;
+    text-align: center;
+    font-size: 2.4vw;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: none;
+  }
+
+  main {
+    display: block;
+    padding: 0;
+  }
+
+  .print-sheet {
+    width: 210mm;
+    height: 297mm;
+    min-height: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
